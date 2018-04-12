@@ -3,7 +3,6 @@
 * [[API Container]]
   * [[Philosophy]]
   * [[Features]]
-    * [[Modular cache]]
     * [[Data pivot (CSV)]]
     * [[Security]]
     * [[Configuration]]
