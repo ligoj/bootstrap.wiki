@@ -14,7 +14,7 @@ Dynamical JPA query builder from JSON query
 Jackson, CXF and JPA validation handling
 ### [[Exception handling]]
 Exception mapping to the right HTTP code avoiding the `throws`, `throw new`
-### [[Extensions]]
+### Extensions
 Extensions are important additional features to the native ones. Basically, they add *must have* requested features bu not yet available by the original libraries.
 #### [[CXF Ext]]
 Auto registration of resources, exception mapping, named parameter support (Java8+) and validation
