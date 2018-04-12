@@ -1,7 +1,11 @@
 # Code summary
 ```java
-persistEntities("csv', Entity.class)
+@Autowired
+private CsvForJpa csvForJpa;
+...
+csvForJpa.insert("csv", Entity.class);
 ```
+See `CsvForJpa.java`
 
 # Description
 Maintaining data for the tests may be a pain. The actual solutions are:
@@ -18,9 +22,11 @@ The CSV format is not mandatory for your data, there is a built-in integration.
 ### Sample
 Test classe
 ```java
-public class MyTest extends AbstractJpaTest {
+public class MyTest {
+  @Autowired
+  private CsvForJpa csvForJpa;
   public @Test void test() {
-    persistEntities("csv", Person.class, PublicProfile.class);
+    csvForJpa.insert("csv", PublicProfile.class, Person.class);
     // Data is now in my base
   }
 }
@@ -100,10 +106,17 @@ Jane;Doe;21;jdoe2;jane.doe@other.com;2
 ```
 
 ### Code sheets
+* Order matters: 
+  * Inside the CSV, a row can reference itself and or a previous one
+  * Since an entity can refer to another one, the `class` parameters must follow this relationship
 * Date formats: `yyyy-MM-dd'T'HH:mm:ssZ`, `yyyy-MM-dd'T'HH:mm:ss.SSSXXX`, `yyyy/MM/dd`, `dd/MM/yyyy` and optional `HH:mm`, `HH:mm:ss` and `/` or `-` separator variants.
 * Header format: `jpaProperty(.joinProperty)?!?`
   * `jpaProperty`: Raw value, date, enumeration value (case insensitive),...
   * `jpaProperty.joinProperty`: Join property. Implies a `SELECT * FROM JoinEntity WHERE joinProperty = :value`
   * `jpaProperty.generatedId!`: Join to a generated `@Id` property/ Implies a `SELECT * FROM JoinEntity` and then select the n-th raw. These way, you can join the table by its generated incremented identifier.
+* `CsvForJpa#insert(..)` insert the entries without deleting the previous ones.
+* `CsvForJpa#reset(..)` will delete all previous JPA entries in the reversed `classes` order, and then will insert the JPA entries from the CSV.
+* `CsvForJpa#cleanup(..)` will delete all previous JPA entries in the reversed `classes` order.
+* `CsvForJpa#toJpa(..)` will only return the corresponding JPA entries.
 
 
