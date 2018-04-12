@@ -1,5 +1,3 @@
-**API Container**
-
 # Key features
 The backend container assumes the business role of the application, is stateless, scalable and based on intensive convention over configuration design.
 
