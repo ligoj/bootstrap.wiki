@@ -6,7 +6,7 @@ There is a default behaviour based on the convention, but it's always possible t
 ### REST Endpoint
 By convention, the [status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) is determined for you (200, 204, 400, ...) and follow the best practices.
 ### Exception handling
-You could never use "try catch" statements in your application. Let the error reaching the filters that will genereate the status code and REST payload for you. More details there [[Exception handling]].
+You could never use "try catch" statements in your application. Let the error reaching the filters that will generate the status code and REST payload for you. More details there [[Exception handling]].
 
 ### Validation handling
 Implicit validation management is proceed before the REST controller is actually called. Properties mapping, types, and BVAL constraints are managed for you. This avoids a lot of useless code and tests. More details there [[Jackson Ext]] and [[CXF Ext]].
