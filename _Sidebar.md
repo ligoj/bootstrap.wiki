@@ -15,6 +15,7 @@
     * [[Jackson Ext]]
     * [[Spring-Data Ext]]
     * [[Hibernate Ext]]
+    * [[Hazelcast Ext]]
 * [[UI Container]]
   * [[Philosophy]]
   * [[Features]]
