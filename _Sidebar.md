@@ -1,6 +1,6 @@
 **User Docs**
 
-* [[Back]]
+* [[API Container]]
   * [[Philosophy]]
   * [[Features]]
     * [[Modular cache]]
@@ -15,7 +15,7 @@
     * [[Jackson Ext]]
     * [[Spring-Data Ext]]
     * [[Hibernate Ext]]
-* [[Front]]
+* [[UI Container]]
   * [[Philosophy]]
   * [[Features]]
     * [[Validation]]
