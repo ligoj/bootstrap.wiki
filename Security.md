@@ -4,7 +4,7 @@ There are 2 security levels:
 
 # Authorization
 An access to URLs and having the following properties:
-* method:  GET, POST, PUT, DELETE or `null` for all of them. Defined the HTTP method enabling this authorization.
+* method:  `GET`, `POST`, `PUT`, `DELETE` or _`null`_ for all of them. Defined the HTTP method enabling this authorization.
 * pattern: Regular expression of the URL to match:
   * `.*`: any URL
   * `^rest/.*`: any REST URL
