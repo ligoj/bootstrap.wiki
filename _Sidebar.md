@@ -6,7 +6,7 @@
     * [[Data pivot (CSV)]]
     * [[Security]]
     * [[Configuration]]
-    * [Pagination & filtering](Data-pagination)
+    * [Pagination & filtering](Pagination-&-filtering)
     * [[Validation ]]
     * [[Exception handling]]
     * [[CXF Ext]]
