@@ -1,13 +1,13 @@
 # Code summary
 ```java
 @Autowired
-private PaginationJson paginationJson;
+private PaginationJson paging;
 ...
 @GET
 public TableItem<Project> findAll(@Context final UriInfo uriInfo,
   @QueryParam(DataTableAttributes.SEARCH) final String criteria) {
-  final Page<Object[]> findAll = repository.findLikeName(criteria), paginationJson.getPageRequest(uriInfo, ORDERED_COLUMNS));
-  return paginationJson.applyPagination(uriInfo, findAll, Function.identity());
+  final Page<Project> findAll = repository.find(criteria), paging.getPageRequest(uriInfo, ORDERED_COLUMNS));
+  return paging.applyPagination(uriInfo, findAll, Function.identity());
 }
 ```
 See `PaginationJson.java`
