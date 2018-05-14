@@ -86,5 +86,7 @@ The matched URL starts after the context path, whithout the leading `/`, and inc
   * `^rest/.*`: any REST URL. Not actuator endpoint.
   * `^rest/my-resource/\d+`: access to `my-resource` by their identifier only.
 
+Unauthorized access gets a `401` response.
+
 ## Cache
 For this real time URL access, the system uses caches. Therefore, if you want to update theses authorizations directly in the database, without using REST services, to need invalidate `authorizations` cache there [/#/system/cache](http://localhost:8080/ligoj/#/system/cache)
