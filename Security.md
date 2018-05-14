@@ -16,5 +16,7 @@ An access to URLs and having the following properties:
 Simple logical name aggregating authorizations.
 # User
 A principal user
+# System Admin
+A principal user having an `api` authorization with the `.*` pattern.
 # Role Assignment
 A role associated to a user. A user can have any amount of role. The role `USER` (even if it is not defined) is granted to any authenticated user.
