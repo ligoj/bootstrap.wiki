@@ -10,10 +10,10 @@ Is called static because of the static authorizations set associated to a role. 
 ## Dynamic security
 All roles and permissions can be updated at runtime with an immediate apply. You can manage this from [/#/system/role](http://localhost:8080/ligoj/#/system/role) and [/#/system/user](http://localhost:8080/ligoj/#/system/user)
 
-## Terms
+## Vocabulary
 ### Authorization
 An access to URLs and having the following properties:
-* method:  `GET`, `POST`, `PUT`, `DELETE` or _`null`_ for all of them. Defined the HTTP method enabling this authorization.
+* method:  `GET`, `POST`, `PUT`, `DELETE` or _ `null`_ for all of them. Defined the HTTP method enabling this authorization.
 * pattern: Regular expression of the URL to match:
   * `.*`: any URL
   * `^rest/.*`: any REST URL
@@ -79,9 +79,9 @@ SVG component is only displayed when the principal as the role "FINANCE". This r
 SVG component is only displayed when `api` URL `rest/financial/y2y` is allowed with the `GET` method.
 
 ## At server side
-This the must simple control: each HTTP request to `api` endpoint is cheched by this guard. The access is authorized when there is at least one couple {URL pattern, HTTP method} matching the HTTP request URL.
+This the must simple control: each HTTP request to `api` endpoint is checked by this guard. The access is authorized when there is at least one couple {URL pattern, HTTP method} matching the HTTP request URL.
 
-The matched URL starts after the context path, whithout the leading `/`, and includes the query part. Samples:
+The matched URL starts after the context path, without the leading `/`, and includes the query part. Samples:
   * `.*`: any URL, `/rest`, `/manage` (actuator), ... all endpoints
   * `^rest/.*`: any REST URL. Not actuator endpoint.
   * `^rest/my-resource/\d+`: access to `my-resource` by their identifier only.
