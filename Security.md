@@ -1,7 +1,7 @@
 There are 3 security levels:
 * Static security based Spring-Security, and defining a simple Role Based Access Control. Pattern based URL are statics and cannot be easily changed at runtime. This security is the first firewall.
 * Dynamic security layer is provided by `AuthorizingFilter`, also a pattern based access control where roles, users and autorisations can be changed at runtime and backed in database.
-* Organization Role Based Access Control are related to identity plugins derived from [ligoj/plugin-id]
+* Organization Role Based Access Control are related to identity plugins derived from [ligoj/plugin-id](ligoj/plugin-id)
 
 Both work with a `deny all` by default.
 
