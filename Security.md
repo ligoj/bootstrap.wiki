@@ -8,6 +8,10 @@ All work with a `deny all` by default.
 
 ## Vocabulary
 
+### Authentication
+
+A set a information proving the identity of the principal.
+
 ### Authorization
 
 An access to URLs and having the following properties:
@@ -40,7 +44,9 @@ A role associated to a user. A user can have any amount of role. The role `USER`
 
 ## How it works ?
 
-The authentication
+The authentication is first implied. The built-in authentication feature is based on `x-api-key` and `x-api-user` headers or parameters.
+When both are provided, they are checked. When only `x-api-user` or `x-api-key` is provided, they are ignored.
+
 
 The `api` authorization is checked at server side for each REST access, and is partially used at browser side.  
 
